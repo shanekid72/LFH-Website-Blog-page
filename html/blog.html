@@ -24,135 +24,35 @@
                 <!-- Content -->
                 <div class="col-md-9 col-sm-9">
                     <section>
-                        <article class="blog-post">
-                            <a href="blog-detail.html" class="blog-post-header-image">
-                                <div class="bg-transfer">
-                                    <img src="assets/img/blog-01.jpg" alt="">
-                                </div>
-                            </a>
-                            <header>
-                                <a href="blog-detail.html">
-                                    <h2>Vivamus porta orci eu turpis vulputate ornare fusce hendrerit arcu risu</h2>
-                                </a>
-                            </header>
-                            <figure class="meta">
-                                <a href="#" class="link-icon">
-                                    <i class="fa fa-user"></i>
-                                    Admin
-                                </a>
-                                <a href="#" class="link-icon">
-                                    <i class="fa fa-calendar"></i>
-                                    06/04/2014
-                                </a>
-                                <div class="tags">
-                                    <a href="#" class="tag article">Architecture</a>
-                                    <a href="#" class="tag article">Design</a>
-                                    <a href="#" class="tag article">Trend</a>
-                                </div>
-                            </figure>
-                            <p>Fusce quis nulla volutpat, rhoncus ligula ut, pulvinar nisi. In dapibus urna sit amet accumsan
-                                tristique. Donec odio ligula, luctus venenatis varius id, tincidunt ac ipsum. Cras commodo,
-                                velit nec aliquam dictum, tortor velit dictum ipsum, sed ornare nunc leo nec ipsum. Vestibulum
-                                sagittis sapien vitae tristique mollis. Aliquam hendrerit nulla semper, viverra mi et,
-                                hendrerit mauris. Maecenas hendrerit congue ultrices. In laoreet erat blandit eros aliquet,
-                                in malesuada sem rutrum. In placerat porta egestas.
-                            </p>
-                            <a href="blog-detail.html" class="btn btn-primary btn-small btn-grey">Read More</a>
-                        </article><!-- /.blog-post -->
-                        <article class="blog-post">
-                            <header>
-                                <a href="blog-detail.html">
-                                    <h2>Nulla sapien leo, placerat sed lacinia nec, rutrum quis</h2>
-                                </a>
-                            </header>
-                            <figure class="meta">
-                                <a href="#" class="link-icon">
-                                    <i class="fa fa-user"></i>
-                                    Admin
-                                </a>
-                                <a href="#" class="link-icon">
-                                    <i class="fa fa-calendar"></i>
-                                    06/04/2014
-                                </a>
-                                <div class="tags">
-                                    <a href="#" class="tag article">Interior</a>
-                                    <a href="#" class="tag article">New Living</a>
-                                </div>
-                            </figure>
-                            <p>Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
-                                Donec rutrum imperdiet ligula in bibendum. Aenean vulputate rutrum lobortis. Nullam non
-                                mi ac dui egestas venenatis. Etiam venenatis fermentum accumsan. Lorem ipsum dolor
-                                sit amet, consectetur adipiscing elit. Donec at lacus sapien.
-                            </p>
-                            <a href="blog-detail.html" class="btn btn-primary btn-small btn-grey">Read More</a>
-                        </article><!-- /.blog-post -->
+                        <!-- Loading State -->
+                        <div id="loading-posts" style="text-align: center; padding: 50px;">
+                            <i class="fa fa-spinner fa-spin fa-2x" style="color: #667eea;"></i>
+                            <p style="margin-top: 15px; color: #666;">Loading blog posts...</p>
+                        </div>
 
-                        <article class="blog-post">
-                            <a href="blog-detail.html" class="blog-post-header-image">
-                                <div class="bg-transfer">
-                                    <img src="assets/img/blog-02.jpg" alt="">
-                                </div>
-                            </a>
-                            <header>
-                                <a href="blog-detail.html">
-                                    <h2>Cras commodo, velit nec aliquam dictum, tortor velit dictum ipsum, sed ornare nunc
-                                        leo nec ipsum. Vestibulum sagittis sapien vitae tristique mollis.
-                                    </h2>
-                                </a>
-                            </header>
-                            <figure class="meta">
-                                <a href="#" class="link-icon">
-                                    <i class="fa fa-user"></i>
-                                    Admin
-                                </a>
-                                <a href="#" class="link-icon">
-                                    <i class="fa fa-calendar"></i>
-                                    06/04/2014
-                                </a>
-                                <div class="tags">
-                                    <a href="#" class="tag article">Interior</a>
-                                    <a href="#" class="tag article">New Living</a>
-                                </div>
-                            </figure>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sit amet commodo mauris,
-                                sit amet commodo turpis. Duis consequat placerat lacus, in sagittis metus pretium vel.
-                                In luctus justo venenatis, accumsan justo sit amet, volutpat dolor. Pellentesque quis nulla
-                                nec nisi tempor scelerisque. Nam nec scelerisque sapien. Donec eleifend purus id neque pretium,
-                                at sollicitudin erat vestibulum. Donec ac tempus tellus, ac dignissim sapien. Fusce et
-                                elementum arcu. Maecenas sit amet tincidunt lorem.
-                            </p>
-                            <p>Vivamus porta orci eu turpis vulputate ornare. Fusce hendrerit arcu risus, sed commodo
-                                lacus viverra in. Donec eget ligula in risus rutrum pretium id a elit. Nullam ut tristique
-                                arcu. Nam quis nunc ac eros accumsan tincidunt vel sit amet lorem. Sed euismod, turpis
-                                et facilisis vestibulum, leo lectus consectetur velit, sed lobortis ante dolor nec leo.
-                                Praesent congue tellus eu dui consectetur commodo. Sed quam ante, elementum sodales felis
-                                quis, rutrum tincidunt dolor. Etiam nec metus iaculis arcu cursus pulvinar. Nunc interdum
-                                eros a neque elementum lobortis. Nulla mattis quis risus vel molestie. Mauris id urna ac
-                                metus blandit lobortis in et odio.
-                            </p>
-                            <a href="blog-detail.html" class="btn btn-primary btn-small btn-grey">Read More</a>
-                        </article><!-- /.blog-post -->
+                        <!-- Error State -->
+                        <div id="error-posts" style="display: none; text-align: center; padding: 50px;">
+                            <i class="fa fa-exclamation-triangle fa-2x" style="color: #e74c3c;"></i>
+                            <p style="margin-top: 15px; color: #e74c3c;">Error loading posts. Please try again later.</p>
+                        </div>
+
+                        <!-- No Posts State -->
+                        <div id="no-posts" style="display: none; text-align: center; padding: 50px;">
+                            <i class="fa fa-file-text-o fa-2x" style="color: #95a5a6;"></i>
+                            <p style="margin-top: 15px; color: #666;">No blog posts available yet.</p>
+                        </div>
+
+                        <!-- Dynamic Blog Posts Container -->
+                        <div id="blog-posts-container">
+                            <!-- Posts will be dynamically loaded here -->
+                        </div>
 
                         <!-- Pagination -->
-                        <div class="center">
-                            <ul class="pagination">
-                                <li class="active">
-                                    <a href="#">1</a>
-                                </li>
-                                <li>
-                                    <a href="#">2</a>
-                                </li>
-                                <li>
-                                    <a href="#">3</a>
-                                </li>
-                                <li>
-                                    <a href="#">4</a>
-                                </li>
-                                <li>
-                                    <a href="#">5</a>
-                                </li>
-                            </ul><!-- /.pagination-->
-                        </div><!-- /.center-->
+                        <div class="center" id="pagination-container" style="display: none;">
+                            <ul class="pagination" id="pagination">
+                                <!-- Pagination will be dynamically generated -->
+                            </ul>
+                        </div>
                     </section><!-- /#content -->
                 </div><!-- /.col-md-9 -->
                 <!-- end Content -->
@@ -249,6 +149,231 @@
 <script type="text/javascript" src="assets/js/jquery.scrollbar.min.js"></script>
 <script type="text/javascript" src="assets/js/owl.carousel.min.js"></script>
 <script type="text/javascript" src="assets/js/custom.js"></script>
+
+<script type="text/javascript">
+$(document).ready(function() {
+    // Blog post loading functionality
+    const postsPerPage = 3;
+    let currentPage = 1;
+    let allPosts = [];
+
+    // Load blog posts from API
+    async function loadBlogPosts() {
+        try {
+            // Show loading state
+            $('#loading-posts').show();
+            $('#error-posts').hide();
+            $('#no-posts').hide();
+            $('#blog-posts-container').empty();
+            $('#pagination-container').hide();
+
+            // Determine API base URL
+            const apiBaseUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+                ? 'http://localhost:3000'
+                : '';
+
+            const response = await fetch(`${apiBaseUrl}/api/posts`);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            allPosts = await response.json();
+
+            // Hide loading state
+            $('#loading-posts').hide();
+
+            if (allPosts.length === 0) {
+                $('#no-posts').show();
+                return;
+            }
+
+            // Display posts for current page
+            displayPosts();
+            setupPagination();
+
+        } catch (error) {
+            console.error('Error loading blog posts:', error);
+            $('#loading-posts').hide();
+            $('#error-posts').show();
+        }
+    }
+
+    // Display posts for current page
+    function displayPosts() {
+        const startIndex = (currentPage - 1) * postsPerPage;
+        const endIndex = startIndex + postsPerPage;
+        const postsToShow = allPosts.slice(startIndex, endIndex);
+
+        const container = $('#blog-posts-container');
+        container.empty();
+
+        postsToShow.forEach(post => {
+            const postHtml = createPostHtml(post);
+            container.append(postHtml);
+        });
+    }
+
+    // Create HTML for a single blog post
+    function createPostHtml(post) {
+        const postDate = new Date(post.date || post.created).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        });
+
+        const tags = post.tags && post.tags.length > 0 
+            ? post.tags.map(tag => `<a href="#" class="tag article">${escapeHtml(tag)}</a>`).join('')
+            : '<a href="#" class="tag article">General</a>';
+
+        const hasImage = post.image && post.image.trim() !== '';
+        const imageSection = hasImage ? `
+            <a href="blog-detail.html?id=${post.id}" class="blog-post-header-image">
+                <div class="bg-transfer">
+                    <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title || 'Blog post image')}" onerror="this.style.display='none';">
+                </div>
+            </a>
+        ` : '';
+
+        const readMoreSection = post.url ? `
+            <a href="${escapeHtml(post.url)}" target="_blank" class="btn btn-primary btn-small btn-grey" style="margin-right: 10px;">
+                <i class="fa fa-external-link"></i> Read Original
+            </a>
+            <a href="blog-detail.html?id=${post.id}" class="btn btn-primary btn-small btn-grey">Read More</a>
+        ` : `
+            <a href="blog-detail.html?id=${post.id}" class="btn btn-primary btn-small btn-grey">Read More</a>
+        `;
+
+        return `
+            <article class="blog-post">
+                ${imageSection}
+                <header>
+                    <a href="blog-detail.html?id=${post.id}">
+                        <h2>${escapeHtml(post.title || 'Untitled Post')}</h2>
+                    </a>
+                </header>
+                <figure class="meta">
+                    <a href="#" class="link-icon">
+                        <i class="fa fa-user"></i>
+                        ${escapeHtml(post.author || 'Admin')}
+                    </a>
+                    <a href="#" class="link-icon">
+                        <i class="fa fa-calendar"></i>
+                        ${postDate}
+                    </a>
+                    <div class="tags">
+                        ${tags}
+                    </div>
+                </figure>
+                <p>${escapeHtml(truncateText(post.description, 300))}</p>
+                ${readMoreSection}
+            </article>
+        `;
+    }
+
+    // Setup pagination
+    function setupPagination() {
+        const totalPages = Math.ceil(allPosts.length / postsPerPage);
+        
+        if (totalPages <= 1) {
+            $('#pagination-container').hide();
+            return;
+        }
+
+        const pagination = $('#pagination');
+        pagination.empty();
+
+        // Previous button
+        if (currentPage > 1) {
+            pagination.append(`
+                <li>
+                    <a href="#" data-page="${currentPage - 1}">
+                        <i class="fa fa-chevron-left"></i>
+                    </a>
+                </li>
+            `);
+        }
+
+        // Page numbers
+        for (let i = 1; i <= totalPages; i++) {
+            const activeClass = i === currentPage ? 'active' : '';
+            pagination.append(`
+                <li class="${activeClass}">
+                    <a href="#" data-page="${i}">${i}</a>
+                </li>
+            `);
+        }
+
+        // Next button
+        if (currentPage < totalPages) {
+            pagination.append(`
+                <li>
+                    <a href="#" data-page="${currentPage + 1}">
+                        <i class="fa fa-chevron-right"></i>
+                    </a>
+                </li>
+            `);
+        }
+
+        $('#pagination-container').show();
+
+        // Handle pagination clicks
+        pagination.off('click', 'a').on('click', 'a', function(e) {
+            e.preventDefault();
+            const page = parseInt($(this).data('page'));
+            if (page && page !== currentPage) {
+                currentPage = page;
+                displayPosts();
+                setupPagination();
+                
+                // Scroll to top of blog content
+                $('html, body').animate({
+                    scrollTop: $('#blog-posts-container').offset().top - 100
+                }, 500);
+            }
+        });
+    }
+
+    // Utility functions
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function truncateText(text, maxLength) {
+        if (!text) return '';
+        if (text.length <= maxLength) return text;
+        return text.substring(0, maxLength).replace(/\s+\S*$/, '') + '...';
+    }
+
+    // Auto-refresh posts every 30 seconds
+    function startAutoRefresh() {
+        setInterval(() => {
+            // Silent refresh - don't show loading state
+            fetch('/api/posts')
+                .then(response => response.json())
+                .then(posts => {
+                    if (JSON.stringify(posts) !== JSON.stringify(allPosts)) {
+                        allPosts = posts;
+                        displayPosts();
+                        setupPagination();
+                    }
+                })
+                .catch(error => {
+                    console.log('Auto-refresh failed:', error);
+                });
+        }, 30000); // 30 seconds
+    }
+
+    // Initialize blog posts loading
+    loadBlogPosts().then(() => {
+        // Start auto-refresh after initial load
+        startAutoRefresh();
+    });
+});
+</script>
 
 </body>
 

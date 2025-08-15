@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LFH Blog Management - Upload New Post</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        input[type="file"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        input[type="file"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-input-label:hover {
+            background: #e3f2fd;
+            border-color: #4caf50;
+        }
+
+        .file-input-label.has-file {
+            background: #e8f5e8;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .current-posts {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e1e1e1;
+        }
+
+        .post-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .post-info {
+            flex: 1;
+        }
+
+        .post-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .post-date {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .help-text {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Blog Management</h1>
+            <p>Upload and manage your blog posts</p>
+        </div>
+        
+        <div class="form-container">
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="title">Post Title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter post title (optional)">
+                    <div class="help-text">If left empty, title will be generated from description</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Image <span class="required">*</span></label>
+                    <div class="file-input-wrapper">
+                        <label for="image" class="file-input-label" id="file-label">
+                            📸 Click to select image (JPG, PNG, GIF - Max 5MB)
+                        </label>
+                        <input type="file" id="image" name="image" accept="image/*" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description <span class="required">*</span></label>
+                    <textarea id="description" name="description" placeholder="Write your blog post description here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="url">Original Content URL</label>
+                    <input type="url" id="url" name="url" placeholder="https://example.com/original-article (optional)">
+                    <div class="help-text">Link to original source if this is a repost</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Author</label>
+                    <input type="text" id="author" name="author" placeholder="Author name (default: Admin)">
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">Tags</label>
+                    <input type="text" id="tags" name="tags" placeholder="architecture, design, trends (separate with commas)">
+                    <div class="help-text">Separate multiple tags with commas</div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    🚀 Upload Post
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Uploading post...</p>
+            </div>
+
+            <div id="result" class="result"></div>
+
+            <div class="current-posts">
+                <h3>📚 Recent Posts</h3>
+                <div id="posts-list">
+                    <p style="color: #666; text-align: center;">Loading posts...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('uploadForm');
+        const resultDiv = document.getElementById('result');
+        const loadingDiv = document.getElementById('loading');
+        const submitBtn = document.getElementById('submit-btn');
+        const fileInput = document.getElementById('image');
+        const fileLabel = document.getElementById('file-label');
+        const postsListDiv = document.getElementById('posts-list');
+
+        // Store credentials
+        let authCredentials = null;
+
+        // File input handling
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                fileLabel.textContent = `📸 Selected: ${file.name}`;
+                fileLabel.classList.add('has-file');
+            } else {
+                fileLabel.textContent = '📸 Click to select image (JPG, PNG, GIF - Max 5MB)';
+                fileLabel.classList.remove('has-file');
+            }
+        });
+
+        // Authentication function
+        function getAuthHeader() {
+            if (!authCredentials) {
+                const username = prompt('Enter username:');
+                const password = prompt('Enter password:');
+                
+                if (!username || !password) {
+                    return null;
+                }
+                
+                authCredentials = btoa(username + ':' + password);
+            }
+            
+            return 'Basic ' + authCredentials;
+        }
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Get authentication
+            const authHeader = getAuthHeader();
+            if (!authHeader) {
+                showResult('Authentication cancelled', 'error');
+                return;
+            }
+
+            const formData = new FormData(form);
+            
+            // Show loading
+            loadingDiv.style.display = 'block';
+            submitBtn.disabled = true;
+            resultDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/posts', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': authHeader
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult('✅ Post uploaded successfully!', 'success');
+                    form.reset();
+                    fileLabel.textContent = '📸 Click to select image (JPG, PNG, GIF - Max 5MB)';
+                    fileLabel.classList.remove('has-file');
+                    loadPosts(); // Refresh posts list
+                } else {
+                    if (response.status === 401) {
+                        authCredentials = null; // Reset credentials
+                        showResult('❌ Authentication failed. Please try again.', 'error');
+                    } else {
+                        showResult('❌ Error: ' + (data.error || 'Unknown error'), 'error');
+                    }
+                }
+            } catch (err) {
+                console.error('Upload error:', err);
+                showResult('❌ Upload failed: ' + err.message, 'error');
+            } finally {
+                loadingDiv.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Show result message
+        function showResult(message, type) {
+            resultDiv.textContent = message;
+            resultDiv.className = `result ${type}`;
+            resultDiv.style.display = 'block';
+        }
+
+        // Load and display posts
+        async function loadPosts() {
+            try {
+                const response = await fetch('/api/posts');
+                const posts = await response.json();
+
+                if (posts.length === 0) {
+                    postsListDiv.innerHTML = '<p style="color: #666; text-align: center;">No posts yet. Upload your first post!</p>';
+                    return;
+                }
+
+                postsListDiv.innerHTML = posts.slice(0, 5).map(post => `
+                    <div class="post-item">
+                        <div class="post-info">
+                            <div class="post-title">${post.title || 'Untitled Post'}</div>
+                            <div class="post-date">📅 ${new Date(post.date).toLocaleDateString()}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deletePost(${post.id})">🗑️ Delete</button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                postsListDiv.innerHTML = '<p style="color: #e74c3c; text-align: center;">Error loading posts</p>';
+            }
+        }
+
+        // Delete post function
+        async function deletePost(postId) {
+            if (!confirm('Are you sure you want to delete this post?')) {
+                return;
+            }
+
+            const authHeader = getAuthHeader();
+            if (!authHeader) {
+                showResult('Authentication cancelled', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/posts/${postId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': authHeader
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult('✅ Post deleted successfully!', 'success');
+                    loadPosts(); // Refresh posts list
+                } else {
+                    if (response.status === 401) {
+                        authCredentials = null;
+                        showResult('❌ Authentication failed. Please try again.', 'error');
+                    } else {
+                        showResult('❌ Error: ' + (data.error || 'Unknown error'), 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                showResult('❌ Delete failed: ' + error.message, 'error');
+            }
+        }
+
+        // Load posts on page load
+        loadPosts();
+    </script>
+</body>
+</html>
